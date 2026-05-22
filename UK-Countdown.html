@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Wildcats Countdown</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), 
+                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Kentucky_Wildcats_logo.svg/800px-Kentucky_Wildcats_logo.svg.png') center/cover no-repeat;
+            background-color: #0033A0;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(0, 51, 160, 0.6) 0%, rgba(0, 0, 0, 0.85) 100%);
+            z-index: 1;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 60px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.5);
+            max-width: 900px;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+            padding-top: 90px;
+        }
+        
+        .player-left, .player-right {
+            position: absolute;
+            top: -50px;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 6px solid #F0C14E;
+            box-shadow: 0 0 30px rgba(240, 193, 78, 0.9);
+            overflow: hidden;
+            z-index: 3;
+        }
+        
+        .player-left {
+            left: -85px;
+        }
+        
+        .player-right {
+            right: -85px;
+        }
+        
+        .player-left img, .player-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .header h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            color: #F0C14E;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 4px;
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            color: #ddd;
+            margin-top: 10px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .time-unit {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px 20px;
+            min-width: 140px;
+            backdrop-filter: blur(10px);
+            border: 2px solid #F0C14E;
+        }
+        
+        .time-unit .number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: white;
+            line-height: 1;
+            text-shadow: 0 0 15px rgba(240, 193, 78, 0.8);
+        }
+        
+        .time-unit .label {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 8px;
+            color: #F0C14E;
+            font-weight: 500;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .time-unit:hover {
+            animation: pulse 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- Malachi Moreno - Upper Left -->
+            <div class="player-left">
+                <img src="malachi-moreno.jpg" alt="Malachi Moreno">
+            </div>
+            
+            <!-- Milan Momcilovic - Upper Right -->
+            <div class="player-right">
+                <img src="milan-momcilovic.jpg" alt="Milan Momcilovic">
+            </div>
+            
+            <h1>GO BIG BLUE!</h1>
+            <p>Countdown to May 27, 2026 • 12:59 PM</p>
+        </div>
+        
+        <div class="countdown" id="countdown">
+            <div class="time-unit">
+                <div class="number" id="days">00</div>
+                <div class="label">Days</div>
+            </div>
+            <div class="time-unit">
+                <div class="number" id="hours">00</div>
+                <div class="label">Hours</div>
+            </div>
+            <div class="time-unit">
+                <div class="number" id="minutes">00</div>
+                <div class="label">Minutes</div>
+            </div>
+            <div class="time-unit">
+                <div class="number" id="seconds">00</div>
+                <div class="label">Seconds</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            University of Kentucky Wildcats • 2026
+        </div>
+    </div>
+
+    <script>
+        const targetDate = new Date("2026-05-27T12:59:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("days").textContent = "00";
+                document.getElementById("hours").textContent = "00";
+                document.getElementById("minutes").textContent = "00";
+                document.getElementById("seconds").textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = String(days).padStart(2, '0');
+            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
